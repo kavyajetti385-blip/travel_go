@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo - Bus Reservation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🚌 Travel<span>Go</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#home">Book Tickets</a>
+        <a href="#about">About</a>
+    </nav>
+    <span class="tag">BUS BOOKING SYSTEM</span>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">YOUR JOURNEY, OUR PRIORITY</span>
+        <h1>Travel smarter.<br><span>Travel better.</span></h1>
+        <p>Discover comfortable journeys and book your bus tickets easily.</p>
+
+        <div class="search-box">
+            <div class="field">
+                <label>FROM</label>
+                <input id="fromCity" value="Hyderabad" placeholder="Departure city">
+            </div>
+            <div class="field">
+                <label>TO</label>
+                <input id="toCity" value="Bangalore" placeholder="Destination city">
+            </div>
+            <div class="field">
+                <label>JOURNEY DATE</label>
+                <input id="journeyDate" type="date">
+            </div>
+            <button class="search-btn" onclick="searchBuses()">Search Buses →</button>
+        </div>
+    </div>
+</section>
+
+<main class="main-container">
+
+    <section class="features">
+        <div>🛡️ <strong>Safe Travel</strong><small>Reliable journeys</small></div>
+        <div>💺 <strong>Easy Booking</strong><small>Choose your seat</small></div>
+        <div>🎫 <strong>Quick Tickets</strong><small>Instant confirmation</small></div>
+    </section>
+
+    <section id="busSection" class="section hidden">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">AVAILABLE OPTIONS</span>
+                <h2>Choose Your Bus</h2>
+                <p id="routeText"></p>
+            </div>
+            <button class="light-btn" onclick="showHome()">← Back</button>
+        </div>
+        <div id="busList" class="bus-list"></div>
+    </section>
+
+    <section id="seatSection" class="section hidden">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">STEP 2 OF 4</span>
+                <h2>Select Your Seats</h2>
+                <p id="selectedBusInfo"></p>
+            </div>
+            <button class="light-btn" onclick="showBuses()">← Buses</button>
+        </div>
+
+        <div class="booking-layout">
+            <div class="bus-card">
+                <div class="bus-front">
+                    <span>FRONT OF BUS</span>
+                    <span>◉ Driver</span>
+                </div>
+                <div class="deck-label">LOWER DECK · 2 + 2</div>
+                <div id="seatGrid" class="seat-grid"></div>
+
+                <div class="legend">
+                    <span><i class="available"></i> Available</span>
+                    <span><i class="chosen"></i> Selected</span>
+                    <span><i class="reserved"></i> Booked</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <h3>Booking Summary</h3>
+                <p class="muted">Your selected seats</p>
+                <div id="seatNames" class="seat-names">No seats selected</div>
+                <div class="summary-line">
+                    <span>Seat count</span><strong id="seatCount">0</strong>
+                </div>
+                <div class="summary-line">
+                    <span>Price per seat</span><strong id="seatPrice">₹850</strong>
+                </div>
+                <div class="total-line">
+                    <span>Total Amount</span><strong id="seatTotal">₹0</strong>
+                </div>
+                <button class="primary-btn" onclick="goPassenger()">Continue →</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="passengerSection" class="section hidden">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">STEP 3 OF 4</span>
+                <h2>Passenger Details</h2>
+                <p>Enter your details to complete the booking.</p>
+            </div>
+            <button class="light-btn" onclick="showSeats()">← Seats</button>
+        </div>
+
+        <div class="form-card">
+            <label>Full Name</label>
+            <input id="passengerName" type="text" placeholder="Enter passenger name">
+
+            <label>Mobile Number</label>
+            <input id="passengerPhone" type="tel" maxlength="10" placeholder="10-digit mobile number">
+
+            <label>Email Address</label>
+            <input id="passengerEmail" type="email" placeholder="Enter email address">
+
+            <div class="summary-line">
+                <span>Selected Seats</span>
+                <strong id="passengerSeats"></strong>
+            </div>
+            <div class="total-line">
+                <span>Total Fare</span>
+                <strong id="passengerTotal"></strong>
+            </div>
+
+            <button class="primary-btn" onclick="confirmBooking()">Confirm Booking →</button>
+        </div>
+    </section>
+
+    <section id="confirmationSection" class="section hidden">
+        <div class="confirmation-card">
+            <div class="success-icon">✓</div>
+            <span class="eyebrow">BOOKING SUCCESSFUL</span>
+            <h2>Your ticket is confirmed!</h2>
+            <p>Thank you for choosing TravelGo.</p>
+            <div id="ticketDetails" class="ticket-details"></div>
+            <button class="primary-btn" onclick="newBooking()">Book Another Journey</button>
+            <button class="light-btn" onclick="window.print()">Print Ticket</button>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Why TravelGo?</h2>
+        <p>TravelGo is a bus reservation system designed to make journey planning, seat selection and ticket booking simple and convenient.</p>
+    </section>
+
+</main>
+
+<footer>© 2026 TravelGo | Bus Reservation System</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+        
